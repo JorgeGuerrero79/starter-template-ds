@@ -48,7 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <Footer
-            siteName={siteConfig.name}
+            siteName={`2026 ${siteConfig.name}`}
             links={siteConfig.social}
             note={siteConfig.ui.rights}
           />

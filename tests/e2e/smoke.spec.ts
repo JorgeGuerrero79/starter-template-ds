@@ -5,13 +5,13 @@ test.describe("humo", () => {
     page,
   }) => {
     await page.goto("/");
-    await expect(page).toHaveTitle(/Starter DS/);
-    await expect(page.locator("html")).toHaveAttribute("lang", "es");
-    await expect(page.getByRole("navigation", { name: "Navegación principal" })).toBeVisible();
+    await expect(page).toHaveTitle(/Jorge Guerrero/);
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.getByRole("navigation", { name: "Main navigation" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
     await page.keyboard.press("Tab");
-    await expect(page.getByRole("link", { name: "Saltar al contenido" })).toBeFocused();
+    await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
   });
 
   test("/design-system muestra tokens y componentes", async ({ page }) => {
@@ -48,7 +48,7 @@ test.describe("humo", () => {
   test("una ruta inexistente muestra 404", async ({ page }) => {
     const response = await page.goto("/no-existe");
     expect(response?.status()).toBe(404);
-    await expect(page.getByRole("heading", { name: "Página no encontrada" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
   });
 
   test("sitemap y robots responden", async ({ request }) => {

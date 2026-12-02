@@ -46,3 +46,4 @@ storybook-static
 /test-results
 /blob-report
 /playwright/.cache
+.scratch-imgs/

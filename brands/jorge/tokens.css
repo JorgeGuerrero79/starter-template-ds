@@ -1,0 +1,58 @@
+/*
+ * Marca: Jorge Guerrero · portafolio (dirección "Systems Monograph").
+ * Canvas off-white, navy para bandas y texto, teal para links y flujo,
+ * lima solo para nodos de IA. Solo tema claro.
+ */
+:root {
+  /* Teal (links, flujo) */
+  --brand-50: #eef7f9;
+  --brand-100: #d5ebf0;
+  --brand-200: #a9d4de;
+  --brand-300: #6fb3c4;
+  --brand-400: #3a8fa6;
+  --brand-500: #13728d;
+  --brand-600: #005b78;
+  --brand-700: #034a62;
+  --brand-800: #0b3c4f;
+  --brand-900: #112e3b;
+  --brand-950: #0a1c24;
+
+  /* Neutros cálidos con el canvas #F7F8F5 */
+  --neutral-0: #ffffff;
+  --neutral-50: #f7f8f5;
+  --neutral-100: #eef0eb;
+  --neutral-200: #d8ddd6;
+  --neutral-300: #bfc6bd;
+  --neutral-400: #8e978d;
+  --neutral-500: #69726a;
+  --neutral-600: #4f5851;
+  --neutral-700: #3a423c;
+  --neutral-800: #252c28;
+  --neutral-900: #112e3b;
+  --neutral-950: #0a1c24;
+
+  --success-light: #15803d;
+  --success-dark: #4ade80;
+  --warning-light: #a16207;
+  --warning-dark: #facc15;
+  --danger-light: #b91c1c;
+  --danger-dark: #f87171;
+
+  /* Solo para nodos de IA en los diagramas */
+  --ai-node: #e2f29a;
+
+  --radius-base: 0.375rem;
+  --icon-stroke: 1.75;
+}
+
+:root:not(.dark) {
+  --background: var(--neutral-50);
+  --surface: var(--neutral-0);
+  --primary: var(--brand-900);
+  --primary-hover: var(--brand-700);
+  --link: var(--brand-600);
+  --accent: var(--ai-node);
+  --accent-foreground: var(--brand-900);
+  --muted-foreground: var(--neutral-600);
+  --focus-ring: var(--brand-600);
+}

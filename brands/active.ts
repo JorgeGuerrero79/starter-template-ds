@@ -1,1 +1,1 @@
-export { brand } from "./default";
+export { brand } from "./jorge";
