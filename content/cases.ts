@@ -191,13 +191,13 @@ export const cases: readonly CaseStudy[] = [
     tags: ["Enterprise SaaS", "Design systems", "Regulated workflows"],
     metrics: [
       { value: "20–30%", label: "less time creating designs and handing them off to development" },
-      { value: "15+", label: "global applications on one shared design system" },
+      { value: "6–8", label: "designers working on one shared design system, co-led by me" },
     ],
     band: {
       ambiguity:
         "The brief asked for a data-capture interface. The real problem was latency: every week lost in setup is a week a patient waits.",
       ownership:
-        "I led the design system, built its components in code, and contributed to the study setup flow as part of the design and development team.",
+        "I co-led the design system with one other designer, built its components in code, and contributed to the study setup flow as part of the design and development team.",
       impact:
         "The platform grew into a commercial study design product and became a core product of a health-tech spin-off.",
     },
@@ -206,7 +206,7 @@ export const cases: readonly CaseStudy[] = [
     role: "Lead Product Designer and the team's first design technologist. I created that role, designed the components and built them in code, first in Angular and then in React.",
     problem: [
       "Study setup was manual and error-prone. In this industry a design error can become a data-integrity issue that delays a drug.",
-      "Across the company's research applications, each team solved the same patterns its own way, and design and code drifted apart.",
+      "Across the platform's applications, the same patterns were solved in different ways, and design and code drifted apart.",
     ],
     diagram: {
       title: "From token to product",
@@ -217,7 +217,7 @@ export const cases: readonly CaseStudy[] = [
         { label: "Figma components", detail: "Same API as code" },
         { label: "Angular library", detail: "First version" },
         { label: "React library", detail: "Documented in Storybook" },
-        { label: "15+ applications", detail: "Including study setup" },
+        { label: "Platform apps", detail: "Including study setup" },
         { label: "Governance", detail: "Propose, review, release", kind: "gate" },
       ],
     },
@@ -262,7 +262,7 @@ export const cases: readonly CaseStudy[] = [
     ],
     results: [
       "20–30% less time creating designs and handing them off to development, measured by the team on this platform, 2020–2024.",
-      "15+ global applications on the shared system.",
+      "One shared system, co-led by another designer and me, used by 6–8 more designers and for handoff with the development teams.",
       "Company-reported results of the product today: eight-figure first-year savings for one large pharma customer and faster study start-up (company data, not my own measurement).",
     ],
     learned:

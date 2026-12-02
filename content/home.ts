@@ -3,7 +3,7 @@ export const home = {
   kicker: "Lead Product Designer · Design Technologist",
   title: "I design the systems behind AI products and complex workflows.",
   intro:
-    "For over 15 years I have worked between design, development and product: clinical research platforms, a design system used across 15+ global applications, an enterprise AI assistant, and AI agent workflows I now build for clients and for my own products.",
+    "For over 15 years I have worked between design, development and product: clinical research platforms, a design system I co-led from Angular to React, an enterprise AI assistant, and AI agent workflows I now build for clients and for my own products.",
   proof: ["Enterprise SaaS", "Agentic AI", "Design Systems", "React"],
   workTitle: "Selected work",
   workIntro:
