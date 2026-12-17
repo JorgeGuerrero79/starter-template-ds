@@ -1,137 +1,121 @@
 # starter-template-ds
 
-Template base para proyectos con marca: **Next.js 16 + React 19 + Tailwind CSS 4** con un design
-system multi-marca (patrón shadcn/ui sobre **Base UI**), documentación en `/design-system` y
-Storybook, y pruebas con Vitest y Playwright.
+A starter template for branded products: **Next.js 16 + React 19 + Tailwind CSS 4** with a multi-brand design system (shadcn/ui pattern on **Base UI**), living documentation at `/design-system` and in Storybook, and tests with Vitest and Playwright.
 
-> ¿Prototipo rápido sin marca? Usa `starter-template-basic`. **Regla:** si el proyecto tiene manual de
-> marca o va a durar más de un mes, usa este template.
+Swap one brand file and every component re-themes, in light and dark mode, without touching component code.
 
-## Cómo crear un proyecto nuevo
+## Highlights
 
-1. En GitHub, pulsa **Use this template → Create a new repository**.
-2. Clona el repo nuevo y ejecuta:
-   ```bash
-   pnpm install
-   pnpm dev            # http://localhost:3000
-   ```
-3. Edita `config/site.ts` (nombre, URL, idioma, textos de UI y navegación).
-4. Elige o crea la marca (ver abajo) y revisa `/design-system` en claro y oscuro.
-5. Borra los posts de ejemplo de `content/blog/` y cambia `content/home.ts`.
-6. En Vercel, importa el repo y define `NEXT_PUBLIC_SITE_URL` con el dominio final.
+- **Three token layers:** brand primitives → semantic roles → Tailwind utilities. Components only use roles, so they work with any brand.
+- **Multi-brand by design:** each brand is a folder with its own tokens and fonts; switching brands is a one-line change.
+- **Accessible by default:** semantic HTML, skip link, visible focus ring token, AA contrast in both themes, 24 px minimum touch targets, and `prefers-reduced-motion` support.
+- **Quality gates:** linting, strict types, formatting, unit tests that render every story, Playwright smoke tests, and a Lighthouse target of 95+ in all four categories.
 
-## Comandos
+## Getting started
 
-| Comando                | Qué hace                                                             |
-| ---------------------- | -------------------------------------------------------------------- |
-| `pnpm dev`             | Servidor de desarrollo (Turbopack)                                   |
-| `pnpm build`           | Build de producción                                                  |
-| `pnpm start`           | Sirve el build de producción                                         |
-| `pnpm check`           | Lint + tipos + formato + pruebas unitarias (debe pasar sin warnings) |
-| `pnpm lint`            | ESLint (CLI directa; `next lint` ya no existe)                       |
-| `pnpm typecheck`       | Genera tipos de rutas y corre `tsc`                                  |
-| `pnpm format`          | Prettier con orden de clases de Tailwind                             |
-| `pnpm test`            | Vitest + Testing Library (incluye render de todas las historias)     |
-| `pnpm test:e2e`        | Playwright de humo sobre el build (corre `pnpm build` antes)         |
-| `pnpm storybook`       | Storybook en http://localhost:6006                                   |
-| `pnpm build-storybook` | Storybook estático en `storybook-static/`                            |
+1. Click **Use this template → Create a new repository**.
+2. Clone it and run:
 
-La primera vez que corras Playwright: `pnpm exec playwright install chromium`.
+```bash
+pnpm install
+pnpm dev # http://localhost:3000
+```
 
-## Estructura
+3. Edit `config/site.ts` (name, URL, language, UI copy, and navigation).
+4. Pick or create a brand (see below) and review `/design-system` in light and dark mode.
+5. Replace the sample content in `content/`.
+6. Deploy (for example on Vercel) and set `NEXT_PUBLIC_SITE_URL` to the final domain.
+
+## Scripts
+
+| Command | What it does |
+| --- | --- |
+| `pnpm dev` | Development server (Turbopack) |
+| `pnpm build` | Production build |
+| `pnpm start` | Serves the production build |
+| `pnpm check` | Lint + types + format + unit tests (must pass with no warnings) |
+| `pnpm lint` | ESLint |
+| `pnpm typecheck` | Generates route types and runs `tsc` |
+| `pnpm format` | Prettier with Tailwind class sorting |
+| `pnpm test` | Vitest + Testing Library (renders every story) |
+| `pnpm test:e2e` | Playwright smoke tests against the build |
+| `pnpm storybook` | Storybook at http://localhost:6006 |
+| `pnpm build-storybook` | Static Storybook in `storybook-static/` |
+
+First Playwright run: `pnpm exec playwright install chromium`.
+
+## Structure
 
 ```text
 app/
-├─ layout.tsx               # fuentes de la marca, tema, metadatos, <html lang>
-├─ page.tsx                 # página de ejemplo
-├─ design-system/           # vitrina de tokens y componentes (para clientes)
-├─ blog/ · blog/[slug]/     # rutas MDX de ejemplo
+├─ layout.tsx            # brand fonts, theme, metadata, <html lang>
+├─ page.tsx              # sample page
+├─ design-system/        # token and component showcase
+├─ blog/ · blog/[slug]/  # sample MDX routes
 ├─ sitemap.ts · robots.ts · opengraph-image.tsx
-└─ globals.css              # Tailwind + capas de tokens
+└─ globals.css           # Tailwind + token layers
 brands/
-├─ default/ · demo/         # tokens.css (primitivos), fonts.ts (next/font), index.ts
-├─ active.css               # UNA línea: tokens de la marca activa
-└─ active.ts                # UNA línea: fuentes y ajustes de la marca activa
+├─ default/ · demo/      # tokens.css (primitives), fonts.ts (next/font), index.ts
+├─ active.css            # ONE line: active brand tokens
+└─ active.ts             # ONE line: active brand fonts and settings
 styles/tokens/
-├─ semantic.css             # roles (primary, surface, text…) en claro y oscuro
-└─ theme.css                # @theme inline: expone los roles a Tailwind
+├─ semantic.css          # roles (primary, surface, text…) for light and dark
+└─ theme.css             # @theme inline: exposes roles to Tailwind
 components/
-├─ ui/                      # Button, Link, Badge, Icon, Input, Textarea, Select, Checkbox, Card
-├─ layout/                  # Container, Section, Stack/Grid, Header/Nav, Footer
-└─ site/                    # ThemeProvider, ThemeToggle, SkipLink
-config/site.ts              # textos y datos centralizados (listo para i18n)
-content/                    # MDX y textos de páginas
-tests/e2e/                  # prueba de humo de Playwright
-.storybook/                 # Storybook (nextjs-vite) + a11y + temas
-components.json             # config de shadcn (estilo base-nova = Base UI)
+├─ ui/                   # Button, Link, Badge, Icon, Input, Textarea, Select, Checkbox, Card
+├─ layout/               # Container, Section, Stack/Grid, Header/Nav, Footer
+└─ site/                 # ThemeProvider, ThemeToggle, SkipLink
+config/site.ts           # centralized copy and data (i18n-ready)
+content/                 # MDX and page content
+tests/e2e/               # Playwright smoke tests
+.storybook/              # Storybook (nextjs-vite) + a11y + themes
 ```
 
-## Tokens en tres capas
+## Tokens in three layers
 
-1. **Primitivos** (`brands/<marca>/tokens.css`): escalas `--brand-*`, `--neutral-*`, estados,
-   `--radius-base`, `--icon-stroke`. Es lo único que cambia entre clientes.
-2. **Roles** (`styles/tokens/semantic.css`): `--primary`, `--surface`, `--muted-foreground`,
-   `--border`, `--focus-ring`… con valores para claro (`:root`) y oscuro (`.dark`).
-3. **Tailwind** (`styles/tokens/theme.css`): `bg-primary`, `text-muted-foreground`, `rounded-md`,
-   `font-display`. La paleta por defecto de Tailwind está apagada para que nadie use colores sueltos.
+1. **Primitives** (`brands/<brand>/tokens.css`): `--brand-*` and `--neutral-*` scales, states, `--radius-base`, `--icon-stroke`. The only layer that changes between brands.
+2. **Roles** (`styles/tokens/semantic.css`): `--primary`, `--surface`, `--muted-foreground`, `--border`, `--focus-ring`… with values for light (`:root`) and dark (`.dark`).
+3. **Tailwind** (`styles/tokens/theme.css`): `bg-primary`, `text-muted-foreground`, `rounded-md`, `font-display`. Tailwind's default palette is turned off so no one ships off-system colors.
 
-Los componentes **solo** usan clases de roles. Por eso un Button se ve bien en cualquier marca.
+## Adding a brand
 
-## Cómo agregar una marca
+1. Copy `brands/default/` to `brands/<brand>/` and update `id` and `name` in `index.ts`.
+2. In `tokens.css`, set the color scales, `--radius-base`, and `--icon-stroke` from the brand guidelines.
+3. In `fonts.ts`, declare up to two families with `next/font/google` (or `next/font/local` for licensed fonts), exposing `--font-brand-sans`, `--font-brand-display`, and `--font-brand-mono`.
+4. Point `brands/active.css` and `brands/active.ts` to the new brand.
+5. Open `/design-system` in light and dark mode and check AA contrast.
 
-1. Copia `brands/default/` a `brands/<cliente>/` y cambia `id` y `name` en `index.ts`.
-2. En `tokens.css`, cambia escalas de color, `--radius-base` e `--icon-stroke` con el manual de marca.
-3. En `fonts.ts`, declara máximo dos familias con `next/font/google` (o `next/font/local` si son
-   licenciadas), siempre con `subsets: ["latin"]` y las variables `--font-brand-sans`,
-   `--font-brand-display` y `--font-brand-mono`.
-4. Cambia la ruta en `brands/active.css` y `brands/active.ts`.
-5. Abre `/design-system` en claro y oscuro y revisa el contraste AA.
+If a role misses AA, override it **in the brand's `tokens.css`**, never in components. Example (from `brands/demo`): `:root:not(.dark) { --primary: var(--brand-700); }`. To make a brand light-only, set `darkMode: false` in its `index.ts`.
 
-Si un rol no llega a AA, sobrescríbelo **en el `tokens.css` de la marca**, no en los componentes.
-Ejemplo (así lo hace `brands/demo`): `:root:not(.dark) { --primary: var(--brand-700); }`.
+## Components
 
-Para que una marca use solo el tema claro, pon `darkMode: false` en su `index.ts`.
+Components follow the shadcn/ui pattern: the code lives in the repo and is meant to be edited. Variants use `class-variance-authority` and `cn()` (`clsx` + `tailwind-merge`) so `className` always wins. Interactive pieces (Button, Input, Select, Checkbox) are built on [Base UI](https://base-ui.com) primitives.
 
-## Componentes
+- **Icon** wraps `lucide-react` and reads `--icon-size-*` and `--icon-stroke`.
+- **Button as a link:** `<Button nativeButton={false} render={<NextLink href="/x" />}>…</Button>`.
+- Complex interactive components (Dialog, Dropdown, Tabs, Toast, Tooltip) are added per project with `pnpm dlx shadcn@latest add <component>`.
 
-Siguen el patrón shadcn/ui: el código vive en el repo y se edita libremente. Las variantes usan
-`class-variance-authority` y `cn()` (`clsx` + `tailwind-merge`) para que `className` siempre gane.
-Las piezas interactivas (Button, Input, Select, Checkbox) usan primitivas de
-[Base UI](https://base-ui.com).
+Every component has a `*.stories.tsx`; `components/stories.test.tsx` renders all stories in Vitest, so a broken story fails `pnpm test`.
 
-- **Icon** envuelve `lucide-react` y lee `--icon-size-*` e `--icon-stroke`. Para usar Phosphor en una
-  marca, solo se adapta `components/ui/icon.tsx`. No mezcles sets en una misma interfaz.
-- **Button como enlace:** `<Button nativeButton={false} render={<NextLink href="/x" />}>…</Button>`.
-- Componentes interactivos complejos (Dialog, Dropdown, Tabs, Toast, Tooltip) se agregan por
-  proyecto con `pnpm dlx shadcn@latest add <componente>` cuando hagan falta.
+## Decisions
 
-Cada componente tiene su `*.stories.tsx`; `components/stories.test.tsx` renderiza todas las
-historias en Vitest, así que una historia rota rompe `pnpm test`.
+| Topic | Choice |
+| --- | --- |
+| Framework | Next.js 16 (App Router, Cache Components) + React 19 + strict TypeScript |
+| Styling | Tailwind CSS 4 with `@theme`; tokens in CSS |
+| Components | shadcn/ui pattern on Base UI + cva + tailwind-merge |
+| Icons | Lucide wrapped in `Icon` |
+| Fonts | `next/font`, CSS variables, one `fonts.ts` per brand |
+| Theme | Light + dark with `next-themes`; can be turned off per brand |
+| Content | MDX in the repo (`@next/mdx`) |
+| i18n | Not included; copy lives in `config/site.ts` and `content/`, `lang` is configurable |
+| DS docs | `/design-system` (stakeholders) + Storybook 10 with a11y addon (development) |
+| Testing | Vitest + Testing Library; Playwright smoke tests on desktop and mobile |
+| Performance | Lighthouse ≥ 95 in all four categories (production build, mobile) |
 
-## Decisiones
+## Conventions
 
-| Tema        | Elección                                                                  |
-| ----------- | ------------------------------------------------------------------------- |
-| Framework   | Next.js 16 (App Router, Cache Components) + React 19 + TS estricto        |
-| Estilos     | Tailwind CSS 4 con `@theme`; tokens en CSS                                |
-| Componentes | Patrón shadcn/ui sobre Base UI + cva + tailwind-merge                     |
-| Iconos      | Lucide envuelto en `Icon`                                                 |
-| Fuentes     | `next/font/google`, variables CSS, un `fonts.ts` por marca                |
-| Tema        | Claro + oscuro con `next-themes`; se apaga por marca                      |
-| Contenido   | MDX en el repo (`@next/mdx`)                                              |
-| i18n        | No incluido; textos en `config/site.ts` y `content/`, `lang` configurable |
-| Docs del DS | `/design-system` (clientes) + Storybook 10 con addon a11y (desarrollo)    |
-| Pruebas     | Vitest + Testing Library; Playwright de humo en escritorio y móvil        |
-| Umbral      | Lighthouse ≥ 95 en las cuatro categorías (build de producción, móvil)     |
-
-## Convenciones
-
-- Componentes en PascalCase, archivos en kebab-case, tokens `--color-<rol>` en Tailwind.
-- `"use client"` solo donde hace falta (Base UI interactivo, tema, navegación activa).
-- Ningún texto fijo dentro de los componentes: va en `config/site.ts` o en `content/`.
-- Commits convencionales (`feat:`, `fix:`, `docs:`, `chore:`…).
-
-## Accesibilidad incluida
-
-HTML semántico, enlace "Saltar al contenido", foco visible con token `--focus-ring`, contraste AA en
-los dos temas, objetivos táctiles ≥ 24 px y `prefers-reduced-motion` respetado.
+- PascalCase components, kebab-case files, `--color-<role>` tokens in Tailwind.
+- `"use client"` only where needed (interactive Base UI, theme, active navigation).
+- No hard-coded copy inside components: it lives in `config/site.ts` or `content/`.
+- Conventional commits (`feat:`, `fix:`, `docs:`, `chore:`…).
