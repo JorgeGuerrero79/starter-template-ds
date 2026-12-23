@@ -2,14 +2,16 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 
 import { typeScale } from "@/lib/tokens";
 
-const meta = {
+type TypographyArgs = { texto: string };
+
+const meta: Meta<TypographyArgs> = {
   title: "Fundamentos/Tipografía",
   tags: ["autodocs"],
   args: { texto: "Diseño claro para personas reales" },
-} satisfies Meta<{ texto: string }>;
+};
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<TypographyArgs>;
 
 /** Cambia el texto en Controls para probar acentos, eñes y títulos largos de la marca. */
 export const Escala: Story = {
