@@ -1,4 +1,7 @@
-/** Roles que se muestran en la vitrina. Son los mismos en todas las marcas. */
+/**
+ * Roles que muestran /design-system y Storybook, y que revisa lib/tokens.test.ts.
+ * Son los mismos en todas las marcas.
+ */
 export const colorRoles = [
   { name: "background", fg: "foreground" },
   { name: "surface", fg: "surface-foreground" },
@@ -26,6 +29,7 @@ export const typeScale = [
   { className: "text-xl font-semibold font-display", label: "H3 · text-xl" },
   { className: "text-base", label: "Texto · text-base" },
   { className: "text-sm text-muted-foreground", label: "Secundario · text-sm" },
+  { className: "text-lg font-accent italic", label: "Remate · font-accent" },
   { className: "font-mono text-sm", label: "Mono · font-mono" },
 ] as const;
 
@@ -35,4 +39,31 @@ export const radii = [
   "rounded-lg",
   "rounded-xl",
   "rounded-full",
+] as const;
+
+/** Texto normal: contraste mínimo AA de 4.5:1. */
+export const textPairs = [
+  ["foreground", "background"],
+  ["surface-foreground", "surface"],
+  ["muted-foreground", "background"],
+  ["muted-foreground", "surface"],
+  ["muted-foreground", "muted"],
+  ["primary-foreground", "primary"],
+  ["primary-foreground", "primary-hover"],
+  ["secondary-foreground", "secondary"],
+  ["secondary-foreground", "secondary-hover"],
+  ["accent-foreground", "accent"],
+  ["danger-foreground", "danger"],
+  ["link", "background"],
+  ["link", "surface"],
+  ["success", "background"],
+  ["warning", "background"],
+  ["danger", "background"],
+] as const;
+
+/** Bordes de campos y anillo de foco: contraste mínimo de 3:1 (WCAG 1.4.11). */
+export const nonTextPairs = [
+  ["input", "background"],
+  ["focus-ring", "background"],
+  ["focus-ring", "surface"],
 ] as const;
