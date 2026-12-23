@@ -18,11 +18,11 @@ const themes: Theme[] = ["light", "dark"];
 
 describe.each(brands)("marca %s", (brand) => {
   describe.each(themes)("tema %s", (theme) => {
-    const tokens = resolveTokens(
+    const token = resolveTokens(
       [read("styles", "tokens", "semantic.css"), read("brands", brand, "tokens.css")],
       theme,
     );
-    const color = (role: string) => tokens.get(`--${role}`) ?? "";
+    const color = (role: string) => token(`--${role}`);
 
     it("define todos los roles de color", () => {
       const roles = [...colorRoles.flatMap(({ name, fg }) => [name, fg]), ...statusRoles];

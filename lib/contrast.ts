@@ -26,8 +26,8 @@ function specificity(selector: string, theme: Theme): number | null {
   return (selector.match(/:root|\.dark|\[data-brand[^\]]*\]/g) ?? []).length;
 }
 
-/** Valor final de cada variable. `sheets` va en el orden de app/globals.css. */
-export function resolveTokens(sheets: string[], theme: Theme): Map<string, string> {
+/** Da una función que lee el valor final de una variable. `sheets` va en el orden de app/globals.css. */
+export function resolveTokens(sheets: string[], theme: Theme): (name: string) => string {
   const winners = new Map<string, { weight: number; value: string }>();
   for (const { selector, declarations } of sheets.flatMap(parseRules)) {
     const weight = specificity(selector, theme);
@@ -38,14 +38,13 @@ export function resolveTokens(sheets: string[], theme: Theme): Map<string, strin
     }
   }
 
-  const resolve = (value: string, trail: string[] = []): string => {
-    const name = /^var\((--[\w-]+)\)$/.exec(value)?.[1];
-    if (!name) return value;
-    const next = winners.get(name);
-    if (!next || trail.includes(name)) throw new Error(`${name} no está definida`);
-    return resolve(next.value, [...trail, name]);
+  /** Sigue las referencias var(--x) hasta el valor; "" si alguna no está definida. */
+  const resolve = (name: string, trail: string[] = []): string => {
+    const value = trail.includes(name) ? undefined : winners.get(name)?.value;
+    const next = value && /^var\((--[\w-]+)\)$/.exec(value)?.[1];
+    return next ? resolve(next, [...trail, name]) : (value ?? "");
   };
-  return new Map([...winners].map(([name, { value }]) => [name, resolve(value)]));
+  return resolve;
 }
 
 function luminance(hex: string): number {

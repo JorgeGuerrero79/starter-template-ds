@@ -37,7 +37,7 @@
   --font-display:
     var(--font-brand-display), var(--font-brand-sans), ui-sans-serif, system-ui, sans-serif;
   --font-accent: var(--font-brand-accent, var(--font-brand-display)), ui-serif, serif;
-  --font-mono: var(--font-brand-mono), ui-monospace, monospace;
+  --font-mono: var(--font-brand-mono, ui-monospace), monospace;
 
   --radius-sm: var(--shape-sm);
   --radius-md: var(--shape-md);
