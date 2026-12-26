@@ -24,8 +24,7 @@ import {
   SelectValue,
   Textarea,
 } from "@/components/ui";
-
-import { colorRoles, radii, statusRoles, typeScale } from "./tokens";
+import { colorRoles, radii, statusRoles, typeScale } from "@/lib/tokens";
 
 export const metadata: Metadata = {
   title: "Design system",

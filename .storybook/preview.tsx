@@ -5,19 +5,26 @@ import { brand } from "../brands/active";
 
 import "../app/globals.css";
 
+// Las fuentes van en <html>, igual que en app/layout.tsx: así también las
+// reciben los menús que Base UI dibuja fuera de la historia (p. ej. Select).
+document.documentElement.classList.add(...brand.fontVariables.split(" "));
+
 const preview: Preview = {
   parameters: {
     layout: "centered",
     nextjs: { appDirectory: true },
     controls: { matchers: { color: /(background|color)$/i } },
-    a11y: {
-      // "error" hace que las violaciones de accesibilidad fallen en las pruebas de Storybook
-      test: "error",
+    options: {
+      storySort: {
+        order: ["Fundamentos", ["Color", "Tipografía", "Forma e íconos"], "UI", "Layout"],
+      },
     },
+    // Las violaciones se ven en el panel Accessibility de cada historia
+    a11y: { test: "error" },
   },
   decorators: [
     (Story) => (
-      <div className={`${brand.fontVariables} bg-background p-6 font-sans text-foreground`}>
+      <div className="bg-background p-6 font-sans text-foreground">
         <Story />
       </div>
     ),

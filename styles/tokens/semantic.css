@@ -34,7 +34,7 @@
   --danger-foreground: var(--neutral-0);
 
   --border: var(--neutral-200);
-  --input: var(--neutral-400);
+  --input: var(--neutral-500);
   --focus-ring: var(--brand-600);
 
   /* Radios derivados de --radius-base */
@@ -42,6 +42,9 @@
   --shape-md: var(--radius-base);
   --shape-lg: calc(var(--radius-base) * 1.5);
   --shape-xl: calc(var(--radius-base) * 2);
+
+  /* Títulos: una marca puede pedirlos en mayúsculas (--display-transform: uppercase) */
+  --display-transform: none;
 
   /* Iconos */
   --icon-size-sm: 1rem;
@@ -84,7 +87,7 @@
   --danger-foreground: var(--neutral-950);
 
   --border: var(--neutral-800);
-  --input: var(--neutral-600);
+  --input: var(--neutral-500);
   --focus-ring: var(--brand-300);
 }
 
